@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Знакі прыпынку</title>
+  <meta name="description" content="Даведнік па знаках прыпынку: пабочныя і ўстаўныя канструкцыі, параўнальныя звароты, складаназлучаныя сказы.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,480;0,7..72,650;0,7..72,750;1,7..72,480&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3eee4;
+      --sheet: #fffdf8;
+      --ink: #241c16;
+      --muted: #6f675c;
+      --line: #e3d9c8;
+      --terra: #9a3b2f;
+      --terra-soft: #f6ebe6;
+      --moss: #246246;
+      --moss-soft: #e5f2eb;
+      --mark: #f6e6b8;
+      --mark-ink: #4a3810;
+      --serif: "Literata", Palatino, Georgia, serif;
+      --sans: "Manrope", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+    button:disabled { cursor: default; }
+    :focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; }
+    .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1rem; }
+    header.bar {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--paper) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding-top: .75rem; text-decoration: none; font-weight: 700; }
+    .logo {
+      width: 2.25rem; height: 2.25rem; border-radius: .75rem;
+      background: var(--terra); color: var(--sheet);
+      display: grid; place-items: center; font-family: var(--serif);
+    }
+    .brand span { font-family: var(--serif); font-size: 1.15rem; }
+    nav { display: flex; gap: .25rem; overflow-x: auto; padding-bottom: .75rem; }
+    nav a {
+      flex: none; min-height: 2.75rem; display: inline-flex; align-items: center;
+      padding: 0 .75rem; border-radius: 999px; text-decoration: none;
+      color: var(--muted); font-weight: 600; font-size: .9rem;
+    }
+    nav a:hover { background: var(--sheet); color: var(--ink); }
+    main { padding: 2.5rem 0 5rem; }
+    .kicker { color: var(--terra); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 .5rem; }
+    h1 { font-family: var(--serif); font-weight: 650; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; letter-spacing: -.02em; margin: 0; }
+    h2 { font-family: var(--serif); font-weight: 650; font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -.02em; margin: 0; }
+    h3 { font-family: var(--serif); font-size: 1.25rem; margin: 0; line-height: 1.3; }
+    .lead, .intro { color: var(--muted); font-size: 1.1rem; max-width: 42rem; }
+    .hero { margin-bottom: 3.5rem; max-width: 42rem; }
+    .cards, .signs { display: grid; gap: .75rem; margin-top: 1.5rem; }
+    @media (min-width: 640px) { .cards, .signs { grid-template-columns: repeat(3, 1fr); } }
+    .card, .rule, .q, .score {
+      background: var(--sheet); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.1rem 1.15rem;
+    }
+    .card strong, .sign strong { display: block; font-family: var(--serif); font-size: 1.15rem; font-weight: 650; }
+    .card span, .muted { color: var(--muted); }
+    section.block { scroll-margin-top: 7.5rem; margin-top: 4rem; }
+    .stack { display: grid; gap: 1rem; margin-top: 1.5rem; }
+    .rule > * + * { margin-top: .9rem; }
+    .n {
+      flex: none; border-radius: 999px; background: var(--terra-soft); color: var(--terra);
+      font-size: .75rem; font-weight: 700; padding: .25rem .6rem; margin-top: .15rem;
+    }
+    .n.stop { background: var(--ink); color: var(--sheet); }
+    mark {
+      background: var(--mark); color: var(--mark-ink); border-radius: .3rem; padding: 0 .2rem;
+    }
+    figure { margin: 0; border-left: 2px solid color-mix(in srgb, var(--terra) 40%, transparent); padding-left: 1rem; }
+    blockquote { margin: 0; font-family: var(--serif); font-size: 1.12rem; line-height: 1.5; }
+    figcaption { margin-top: .4rem; color: var(--muted); font-size: .9rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+    .scheme { background: var(--terra-soft); color: var(--terra); border-radius: 999px; padding: .15rem .6rem; font-size: .75rem; font-weight: 700; }
+    .note { background: var(--mark); color: var(--mark-ink); border-radius: .85rem; padding: .8rem 1rem; font-size: .95rem; }
+    .note b { display: block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .25rem; }
+    ul.clean { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+    ul.clean li { background: var(--paper); border-radius: .8rem; padding: .7rem .8rem; }
+    .two { display: grid; gap: .5rem; }
+    @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
+    .sign { background: var(--ink); color: var(--sheet); border-radius: 1.25rem; padding: 1rem 1.1rem; }
+    .sign span { color: var(--mark); display: block; margin-top: .25rem; font-size: .9rem; }
+    .opt {
+      width: 100%; text-align: left; min-height: 2.75rem;
+      border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+      border-radius: .85rem; padding: .75rem 1rem; display: flex; gap: .7rem; align-items: flex-start;
+    }
+    .opt .let {
+      width: 1.5rem; height: 1.5rem; border-radius: 999px; border: 1px solid currentColor;
+      display: grid; place-items: center; font-size: .75rem; font-weight: 700; flex: none;
+    }
+    .opt.good { border-color: var(--moss); background: var(--moss-soft); }
+    .opt.bad { border-color: var(--terra); background: var(--terra-soft); }
+    .opts { display: grid; gap: .5rem; margin-top: 1rem; }
+    .why { margin-top: 1rem; border-radius: .85rem; padding: .8rem 1rem; font-size: .95rem; }
+    .why.good { background: var(--moss-soft); color: var(--moss); }
+    .why.bad { background: var(--terra-soft); color: var(--terra); }
+    .why span { color: var(--ink); }
+    .score { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; }
+    .again {
+      min-height: 2.75rem; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--paper); padding: 0 1rem; font-weight: 700;
+    }
+    footer { margin-top: 4rem; border-top: 1px solid var(--line); padding-top: 1.5rem; color: var(--muted); font-size: .9rem; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="logo">§</span><span>Знакі прыпынку</span></a>
+      <nav aria-label="Раздзелы">
+        <a href="#pabocnyja">Пабочныя</a>
+        <a href="#ustaunyja">Устаўныя</a>
+        <a href="#paraunanni">Параўнанні</a>
+        <a href="#skladanyja">Складаныя</a>
+        <a href="#test">Тэст</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="top">
+    <section class="hero">
+      <p class="kicker">Беларуская мова</p>
+      <h1>Пабочныя, устаўныя і складаназлучаныя сказы</h1>
+      <p class="intro">Кароткі даведнік: навошта канструкцыя, які знак ставіць і калі знак не патрэбны. Жоўтым падсветлены пабочныя словы і ключавыя звароты.</p>
+      <div class="cards">
+        <div class="card"><strong>Коска</strong><span>звычайнае выдзяленне і сувязь частак</span></div>
+        <div class="card"><strong>Дужкі ці працяжнік</strong><span>устаўка з тлумачэннем</span></div>
+        <div class="card"><strong>Кропка з коскай</strong><span>доўгія часткі са сваімі коскамі</span></div>
+      </div>
+    </section>
+
+    <section class="block" id="pabocnyja">
+      <p class="kicker">§ 1</p>
+      <h2>Пабочныя канструкцыі</h2>
+      <p class="lead">Пабочныя словы, словазлучэнні і сказы не члены сказа. Яны паказваюць упэўненасць або сумнеў, даюць ацэнку, называюць крыніцу ці парадак думак.</p>
+      <div class="stack">
+        <article class="rule">
+          <header><span class="n">Навошта</span><h3>Што яны ўмеюць</h3></header>
+          <ul class="clean two">
+            <li>Указваць на пэўнасць або няпэўнасць паведамлення.</li>
+            <li>Даваць факту эмацыянальную ацэнку.</li>
+            <li>Характарызаваць стыль і экспрэсію маўлення.</li>
+            <li>Паказваць сувязь і парадак паміж часткамі выказвання.</li>
+          </ul>
+          <p>У навуковым і афіцыйным стылі яны трымаюць логіку: <mark>па-першае</mark>, <mark>акрамя таго</mark>, <mark>у прыватнасці</mark>, <mark>між іншым</mark>, <mark>да таго ж</mark>.</p>
+          <aside class="note"><b>Заўвага</b>Злоўжываць пабочнымі не варта. Лішняе слова можа быць няўдала падабрана, стварыць двухсэнсоўнасць або выглядаць асобным сказам: «Кнігі — крыніца ведаў. Як лічаць многія».</aside>
+        </article>
+        <article class="rule">
+          <header><span class="n">1</span><h3>На пісьме — коскі</h3></header>
+          <p>Пабочныя вымаўляюцца ніжэйшым тонам і хутчэй, з кароткай паўзай. У пачатку і ў сярэдзіне сказа яны выдзяляюцца коскамі.</p>
+          <figure><blockquote>Вялікае, <mark>кажуць</mark>, добра бачыцца на адлегласці.</blockquote><figcaption>М. Калачынскі</figcaption></figure>
+          <figure><blockquote>Я, <mark>скажу шчыра</mark>, спалохаўся.</blockquote><figcaption>А. Асіпенка</figcaption></figure>
+        </article>
+        <article class="rule">
+          <header><span class="n stop">2</span><h3>Не блытаць з прыслоўем і часціцай</h3></header>
+          <p>Калі тое самае слова — член сказа, коскамі яго не выдзяляюць.</p>
+          <figure><blockquote>Можа пайсіці на секцыю па валейболе?</blockquote></figure>
+          <figure><blockquote>Усталявалася цёплае надвор’е, ужо напэўна прыляцяць буслы.</blockquote></figure>
+          <aside class="note"><b>Заўвага</b>Тут «можа» працуе як часціца «ці», а «напэўна» — як прыслоўе «дакладна». Коска з’яўляецца, калі гэта ацэнка аўтара: «Напэўна, буслы ўжо прыляцелі».</aside>
+        </article>
+        <article class="rule">
+          <header><span class="n">3</span><h3>Некалькі пабочных запар</h3></header>
+          <p>Калі пабочныя ідуць адно за адным, паміж імі ставіцца коска.</p>
+          <figure><blockquote><mark>Само сабой</mark>, <mark>канечне</mark>, паехалі яны ў лес.</blockquote><figcaption>Я. Колас</figcaption></figure>
+          <figure><blockquote><mark>Адным словам</mark>, <mark>на нашу агульную думку</mark>, усе мы ўчатырох былі добрымі хлопцамі.</blockquote><figcaption>І. Навуменка</figcaption></figure>
+        </article>
+        <article class="rule">
+          <header><span class="n">4</span><h3>Пабочнае і злучнік</h3></header>
+          <p>Ад папярэдняга злучніка пабочнае звычайна аддзяляецца коскай.</p>
+          <figure><blockquote>…сонца вершаліны ім прыпаліць, і, <mark>здаецца</mark>, так стаяць ім вечнасць.</blockquote><figcaption>А. Зэкаў</figcaption></figure>
+          <p>Злучнік <strong>а</strong> часта зрастаецца з пабочным: коскі паміж імі няма — <mark>а можа</mark>, <mark>а магчыма</mark>, <mark>а значыцца</mark>, <mark>а між іншым</mark>, <mark>а па-другое</mark>.</p>
+          <figure><blockquote>Іншыя гарады складаліся, раслі дзясяткамі, <mark>а можа</mark>, і сотнямі год.</blockquote><figcaption>Т. Хадкевіч</figcaption></figure>
+          <aside class="note"><b>Заўвага</b>Калі «а» супрацьпастаўляе, коска вяртаецца: «Не год, а, магчыма, два прайшло з нашай апошняй сустрэчы».</aside>
+          <p>Узмацняльная часціца <strong>і</strong> ад пабочнага не аддзяляецца: <mark>І сапраўды</mark>, гэта не кепская думка!</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="ustaunyja">
+      <p class="kicker">§ 2</p>
+      <h2>Устаўныя канструкцыі</h2>
+      <p class="lead">Устаўка — дадатковая заўвага, тлумачэнне або ўдакладненне. Яе бяруць у дужкі або выдзяляюць працяжнікамі.</p>
+      <div class="stack">
+        <article class="rule">
+          <header><span class="n">1</span><h3>Парныя працяжнікі або дужкі</h3></header>
+          <figure><blockquote>Я першы раз быў у горадзе, і Мазыр <mark>— хоць гэта горад і не надта вялікі —</mark> зрабіў на мяне надзвычайнае ўражанне.</blockquote><figcaption>І. Навуменка</figcaption></figure>
+          <figure><blockquote>Асвейскае возера <mark>(пасля Нарачы яно — другое па велічыні)</mark> кожнаму вандроўніку запомніцца самым буйным востравам Беларусі.</blockquote><figcaption>У. Ягоўдзік</figcaption></figure>
+        </article>
+        <article class="rule">
+          <header><span class="n">2</span><h3>Знак унутры дужак застаецца</h3></header>
+          <figure><blockquote>…на такі марафон <mark>(з Гродна да Мастоў — 63 км!)</mark>.</blockquote><figcaption>А. Карпюк</figcaption></figure>
+          <figure><blockquote>Прыемнае адчуванне з’яўляецца <mark>(ці няпраўда?)</mark>, калі закончыш усе справы своечасова.</blockquote></figure>
+        </article>
+        <article class="rule">
+          <header><span class="n">3</span><h3>Коска ля другога працяжніка</h3></header>
+          <p>Калі ўстаўка стаіць там, дзе і так патрэбна коска, коску пішуць перад другім працяжнікам.</p>
+          <figure><blockquote>У кнігах, што прынёс бібліятэкар <mark>— іх было дзесяць, —</mark> мы спадзяваліся знайсці патрэбную інфармацыю.</blockquote></figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="paraunanni">
+      <p class="kicker">§ 3</p>
+      <h2>Параўнальныя звароты</h2>
+      <p class="lead">Зварот параўноўвае і звычайна пачынаецца злучнікам як, бы, нібы, быццам, што, чым.</p>
+      <div class="stack">
+        <article class="rule">
+          <header><span class="n">1</span><h3>Зварот выдзяляецца коскамі</h3></header>
+          <p>Злучнікі: <strong>як, бы, як бы, нібы, нібыта, быццам, як быццам, што, як і, чым</strong>.</p>
+          <figure><blockquote>Ад шчасця сэрца скача, <mark>як дзіця</mark>, ад бед яно, <mark>як млын</mark>, шуміць начамі.</blockquote><figcaption>А. Куляшоў</figcaption></figure>
+          <figure><blockquote>Перад вачыма падлеткаў, <mark>нібы невядомы</mark>, уставаў іх родны край.</blockquote><figcaption>У. Караткевіч</figcaption></figure>
+          <figure><blockquote>У песень, <mark>як і ў людзей</mark>, свая доля і свой лёс.</blockquote><figcaption>А. Бачыла</figcaption></figure>
+        </article>
+        <article class="rule">
+          <header><span class="n stop">2</span><h3>Калі коска не ставіцца</h3></header>
+          <ul class="clean">
+            <li>Устойлівыя выразы: <mark>як мага</mark>, <mark>як след</mark>, гол як сакол, маўчаць як рыба.</li>
+            <li>Зварот — іменная частка выказніка: «Святло гэтых зор <mark>нібы тайны</mark>».</li>
+            <li>Перад зваротам стаіць <strong>не</strong>, <strong>зусім</strong> або <strong>амаль</strong>: «<mark>не як з падначаленымі</mark>», «<mark>зусім як дзеці</mark>».</li>
+            <li><strong>Як</strong> у значэнні «у якасці» або тоеснасці: «ведалі Алега <mark>як добрага рабочага</mark>»; «дзень <mark>як дзень</mark>».</li>
+            <li>Абмежаванне без асобнай інтанацыі: <mark>больш як</mark>, менш чым, не бліжэй як, усё роўна як. «<mark>Менш як</mark> два тыдні заставалася да экзаменаў».</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="skladanyja">
+      <p class="kicker">§ 4</p>
+      <h2>Складаназлучаны сказ</h2>
+      <p class="lead">Часткі раўнапраўныя. Паміж імі — коска, кропка з коскай або працяжнік.</p>
+      <div class="signs">
+        <div class="sign"><strong>Коска</strong><span>Адзіночны або паўторны злучнік, часткі звычайныя.</span></div>
+        <div class="sign"><strong>Кропка з коскай</strong><span>Часткі доўгія і ўжо маюць свае знакі.</span></div>
+        <div class="sign"><strong>Працяжнік</strong><span>Вынік, нечаканасць або рэзкае супрацьпастаўленне.</span></div>
+      </div>
+      <div class="stack">
+        <article class="rule">
+          <header><span class="n">1</span><h3>Коска пры адзіночным злучніку</h3></header>
+          <figure><blockquote>Чалавек — складаная істота, <mark>і</mark> яго нялёгка зразумець.</blockquote><figcaption>Л. Галубовіч <span class="scheme">[ ], і [ ]</span></figcaption></figure>
+          <figure><blockquote>У печы трашчалі дровы, <mark>але</mark> пакоік награваўся марудна.</blockquote><figcaption>І. Навуменка <span class="scheme">[ ], але [ ]</span></figcaption></figure>
+          <figure><blockquote>А навокал белая цішыня, <mark>толькі</mark> дрэвы патрэскваюць ад марозу.</blockquote><figcaption>Л. Валасюк <span class="scheme">[ ], толькі [ ]</span></figcaption></figure>
+          <figure><blockquote>Бягуць дні вельмі хутка, <mark>або</mark> неўтаймавана ляцяць гады.</blockquote><figcaption><span class="scheme">[ ], або [ ]</span></figcaption></figure>
+          <p>Таксама: <strong>ды</strong> («і»), <strong>дый</strong>, <strong>а</strong>, <strong>ж</strong>, <strong>аж</strong>, <strong>аднак</strong>, <strong>зато</strong>, <strong>ці</strong>.</p>
+        </article>
+        <article class="rule">
+          <header><span class="n stop">2</span><h3>Калі коскі пры і, ды, або, ці няма</h3></header>
+          <ul class="clean">
+            <li>Ёсць агульны член, часціца або пабочнае слова: «<mark>Вясной</mark> светлы сок прарывае бяросту і рэкі сплаўляюць у мора свой панцыр».</li>
+            <li>Абедзве часткі безасабовыя, няпэўна-асабовыя або назыўныя: «Светла ды марозна». «Яркае сонца ці дождж».</li>
+            <li>Абедзве пытальныя, пабуджальныя або клічныя: «Колькі прыгажосці і колькі экспрэсіі!»</li>
+            <li>Дзейнік другой часткі — <strong>сам</strong>: «Валянцін добра ведае гэты горад і <mark>сам</mark> можа быць нашым гідам».</li>
+          </ul>
+        </article>
+        <article class="rule">
+          <header><span class="n">3</span><h3>Паўторныя злучнікі — коска заўсёды</h3></header>
+          <p><strong>і — і, ні — ні, то — то, не то — не то, або — або, ці — ці, ці то — ці то</strong>.</p>
+          <figure><blockquote><mark>І</mark> лугавая птушка кліча, <mark>і</mark> ад травы салодкі пах змывае горкі пыл.</blockquote><figcaption>Р. Баравікова <span class="scheme">І [ ], і [ ]</span></figcaption></figure>
+          <figure><blockquote><mark>Ні</mark> колас на ніве не ўскалыхнецца, <mark>ні</mark> ліст на дрэве не ўзварухнецца.</blockquote><figcaption>М. Багдановіч <span class="scheme">Ні [ ], ні [ ]</span></figcaption></figure>
+          <figure><blockquote><mark>То</mark> ўспыхнуць яркія фарбы, <mark>то</mark> зашарэе за акном.</blockquote><figcaption>Т. Стадольнік <span class="scheme">То [ ], то [ ]</span></figcaption></figure>
+        </article>
+        <article class="rule">
+          <header><span class="n">4</span><h3>Кропка з коскай</h3></header>
+          <p>Калі часткі разгорнутыя і ўжо маюць свае коскі, або маглі б быць асобнымі сказамі.</p>
+          <figure><blockquote>Вада ў крыніцы пульсавала, званіла, як званочак; <mark>аднак</mark> людзі не заўважалі яе.</blockquote><figcaption><span class="scheme">[ ]; аднак [ ]</span></figcaption></figure>
+          <figure><blockquote>Вільготнымі грудамі жаўцела гліна; <mark>і</mark> гэта яна навеяла Пілату надзвычайны настрой.</blockquote><figcaption>К. Чорны <span class="scheme">[ ]; і [ ]</span></figcaption></figure>
+        </article>
+        <article class="rule">
+          <header><span class="n">5</span><h3>Працяжнік паміж часткамі</h3></header>
+          <ul class="clean">
+            <li>Вынік: «А будзе хлеб <mark>—</mark> і будуць песні».</li>
+            <li>Нечаканасць: «Адна хвіліна <mark>—</mark> і машына чакала ля пад’езда».</li>
+            <li>Супрацьпастаўленне: «Мікіта праглядаў матэрыял <mark>—</mark> і яму зноў не падабалася».</li>
+          </ul>
+          <p class="muted">Схема: [ ] — і [ ].</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="test">
+      <p class="kicker">Праверка</p>
+      <h2>Кароткі тэст</h2>
+      <p class="lead">Тры пытанні. Адразу пасля выбару будзе відаць, ці адказ правільны.</p>
+      <div class="stack" id="quiz"></div>
+      <div class="score">
+        <p id="score">Выберыце адказ у першым пытанні.</p>
+        <button class="again" type="button" id="reset">Спачатку</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>Вучэбны канспект па правілах знакаў прыпынку. Прыклады — кароткія цытаты з беларускай літаратуры. Для дакладнай фармулёўкі звяртайцеся да падручніка.</p>
+      <p style="margin-top:1rem;font-family:var(--serif);color:var(--ink);font-size:1.05rem">Зрабіў Мельнічак Захар, вучань 11 Б.</p>
+    </footer>
+  </main>
+  <script>
+    const questions = [
+      {
+        prompt: "У якім сказе пабочнае слова выдзелена правільна?",
+        why: "Пабочныя словы ў пачатку і ў сярэдзіне выдзяляюцца коскамі з абодвух бакоў: «Я, скажу шчыра, спалохаўся».",
+        options: [
+          ["Я скажу шчыра спалохаўся.", false],
+          ["Я, скажу шчыра, спалохаўся.", true],
+          ["Я скажу, шчыра спалохаўся.", false]
+        ]
+      },
+      {
+        prompt: "Ці патрэбна коска перад «напэўна»: «…ужо напэўна прыляцяць буслы»?",
+        why: "Тут «напэўна» — прыслоўе са значэннем «дакладна», а не пабочнае слова. Коска патрэбна, калі гэта ацэнка аўтара: «Напэўна, буслы ўжо прыляцелі».",
+        options: [
+          ["Так, «напэўна» заўсёды выдзяляецца коскамі.", false],
+          ["Не: тут гэта прыслоўе, коска не ставіцца.", true],
+          ["Трэба паставіць працяжнік.", false]
+        ]
+      },
+      {
+        prompt: "Чаму няма коскі перад «і»: «Вясной светлы сок прарывае бяросту і рэкі сплаўляюць у мора свой панцыр»?",
+        why: "«Вясной» — агульны член абедзвюх частак. Пры адзіночным і, ды, або, ці коска не ставіцца, калі ёсць агульны член, часціца або пабочнае слова.",
+        options: [
+          ["Злучнік «і» ніколі не патрабуе коскі.", false],
+          ["Ёсць агульны член «вясной» для абедзвюх частак.", true],
+          ["Гэта просты сказ, а не складаназлучаны.", false]
+        ]
+      }
+    ];
+    const picked = {};
+    const quiz = document.getElementById("quiz");
+    const scoreEl = document.getElementById("score");
+
+    function render() {
+      quiz.innerHTML = "";
+      let answered = 0;
+      let score = 0;
+      questions.forEach((q, i) => {
+        const art = document.createElement("article");
+        art.className = "q";
+        const h = document.createElement("h3");
+        h.innerHTML = "<span style='color:var(--terra)'>" + (i + 1) + ". </span>" + q.prompt;
+        art.appendChild(h);
+        const box = document.createElement("div");
+        box.className = "opts";
+        const choice = picked[i];
+        q.options.forEach((opt, j) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt";
+          btn.disabled = choice !== undefined;
+          if (choice !== undefined && opt[1]) btn.classList.add("good");
+          if (choice === j && !opt[1]) btn.classList.add("bad");
+          btn.innerHTML = "<span class='let'>" + "абв"[j] + "</span><span>" + opt[0] + "</span>";
+          btn.addEventListener("click", () => { picked[i] = j; render(); });
+          box.appendChild(btn);
+        });
+        art.appendChild(box);
+        if (choice !== undefined) {
+          answered++;
+          const ok = q.options[choice][1];
+          if (ok) score++;
+          const why = document.createElement("p");
+          why.className = "why " + (ok ? "good" : "bad");
+          why.innerHTML = "<strong>" + (ok ? "Правільна. " : "Няправільна. ") + "</strong><span>" + q.why + "</span>";
+          why.setAttribute("role", "status");
+          art.appendChild(why);
+        }
+        quiz.appendChild(art);
+      });
+      scoreEl.textContent = answered === 0
+        ? "Выберыце адказ у першым пытанні."
+        : answered < questions.length
+          ? "Адказана " + answered + " з " + questions.length + ". Пакуль правільных: " + score + "."
+          : score === questions.length
+            ? "Усе " + questions.length + " адказы правільныя."
+            : "Вынік: " + score + " з " + questions.length + ".";
+    }
+    document.getElementById("reset").addEventListener("click", () => {
+      for (const k in picked) delete picked[k];
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
